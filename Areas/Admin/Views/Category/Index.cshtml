@@ -1,0 +1,56 @@
+﻿@using WebApplication18.Models
+ @model List<Category> 
+ <div>
+    <a asp-controller="Category" asp-action="Add" class="btn btn-primary">Add</a>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Deleted Status</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(Category category in Model)
+        {
+        <tr>
+                <th scope="row">@category.Id</th>
+                <td>@category.Name</td>
+                <td>
+                    @if (!category.IsDeleted)
+                    {
+                        <span class="text-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">InActive</span>
+                    }
+                </td>
+            <td>
+                    @if (!category.IsDeleted)
+                    {
+                        <form asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id" method="post">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="Category" asp-action="Restore" asp-route-id="@category.Id" method="post">
+                            <button type="submit" class="btn btn-success">Restore</button>
+                        </form>
+                    }
+            </td>
+            <td>
+
+                    <a asp-controller="Category" asp-action="Update" asp-route-id="@category.Id" class="btn btn-warning">Update</a>
+                   
+            </td>
+        </tr>
+        }
+    
+    </tbody>
+</table>
+</div>

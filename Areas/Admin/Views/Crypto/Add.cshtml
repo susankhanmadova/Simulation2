@@ -1,0 +1,33 @@
+﻿@using WebApplication18.Areas.Admin.ViewModels.Categories
+@using WebApplication18.Areas.Admin.ViewModels.Cryptos
+@using WebApplication18.Models
+   @model CreateCryptoVM
+
+<form asp-controller="Crypto" asp-action="Add" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="Name" class="form-label">Name</label>
+        <input asp-for="Name" type="text" class="form-control" id="Name">
+        <span asp-validation-for="Name"></span>
+    </div>
+    <div class="mb-3">
+        <label for="Desc" class="form-label">Desc</label>
+        <input asp-for="Desc" type="text" class="form-control" id="Desc">
+        <span asp-validation-for="Desc"></span>
+    </div>
+    <div class="mb-3">
+        <label for="ImageFile" class="form-label">ImageFile</label>
+        <input asp-for="ImageFile" type="file" class="form-control" id="ImageFile">
+        <span asp-validation-for="ImageFile"></span>
+    </div>
+    <select asp-for="CategoryId" class="form-select" aria-label="Default select example">
+        <option selected>Open this select menu</option>
+        @foreach(Category category in ViewBag.Categories)
+        {
+        <option value="@category.Id">@category.Name</option>
+        }
+      
+    </select>
+
+
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>
